@@ -14,17 +14,17 @@ const Navbar = () => {
   ];
 
   return (
-    <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl">
-      <div className="relative flex items-center justify-between px-6 md:px-8 py-4 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
+    <div className="fixed top-4 left-0 w-full z-50 px-4">
+      <div className="relative mx-auto max-w-6xl flex items-center justify-between px-5 md:px-8 py-4 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl">
 
         {/* Logo */}
-        <div className="text-white font-serif text-xl md:text-2xl tracking-wider">
+        <div className="text-white font-serif text-lg md:text-2xl tracking-wider">
           <Link to="/">
             <span className="text-[#1AB78D]">TOSRIFA</span> GROUP
           </Link>
         </div>
 
-        {/* Desktop Menu */}
+        {/* Desktop */}
         <div className="hidden md:flex gap-8 text-sm uppercase tracking-[0.1em] text-white font-semibold">
           {navItems.map((item, i) => (
             <Link
@@ -37,7 +37,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Button */}
         <div className="md:hidden text-white">
           <button onClick={() => setOpen(!open)}>
             {open ? <X size={26} /> : <Menu size={26} />}
@@ -46,7 +46,7 @@ const Navbar = () => {
 
         {/* Mobile Dropdown */}
         <div
-          className={`absolute top-[110%] left-0 w-full rounded-2xl bg-black/30 backdrop-blur-xl border border-white/40 shadow-xl transition-all duration-500 overflow-hidden md:hidden ${
+          className={`absolute top-[110%] left-0 w-full rounded-2xl bg-black/60 backdrop-blur-xl border border-white/30 shadow-xl transition-all duration-500 overflow-hidden md:hidden ${
             open ? "max-h-96 opacity-100 py-6" : "max-h-0 opacity-0"
           }`}
         >

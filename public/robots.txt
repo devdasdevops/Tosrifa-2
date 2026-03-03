@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# When you deploy, update this to your real domain
+Sitemap: https://www.example-ntg.com/sitemap.xml
+

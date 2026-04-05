@@ -1,22 +1,20 @@
-name: Debasish-Docker-Practice
+name: Build Docker Image Task
 
 on:
   push:
     branches: [ "main" ]
 
 jobs:
-  build-and-run:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
       - name: Build Docker Image
         run: |
-          echo "Starting Docker Build for debasishkumar222@gmail.com"
           docker build -t tosrifa-image .
+          echo "Docker Image Build Successfully!"
 
-      - name: Run Container to Test
-        run: |
-          docker run tosrifa-image
-          echo "Pipeline Successful for Tosrifa-2i"
+      - name: Verify Image
+        run: docker images

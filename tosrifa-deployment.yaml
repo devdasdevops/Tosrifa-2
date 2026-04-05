@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tosrifa-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tosrifa
+  template:
+    metadata:
+      labels:
+        app: tosrifa
+    spec:
+      containers:
+        - name: tosrifa-container
+          image: tosrifa-app
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
